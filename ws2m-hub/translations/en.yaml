@@ -2,8 +2,8 @@ configuration:
   mqtt_host:
     name: MQTT Host
     description: >-
-      Hostname or IP of your MQTT broker. Leave blank to auto-discover the
-      Mosquitto broker app.
+      Hostname or IP of your MQTT broker, without mqtt://. Leave blank to
+      auto-discover the Mosquitto broker app.
   mqtt_port:
     name: MQTT Port
     description: MQTT broker port (default 1883).
