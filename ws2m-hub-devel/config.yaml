@@ -13,13 +13,19 @@ init: false
 boot: manual
 
 # Supervisor pulls <image>:<version>; the version is the test build's image tag,
-# set by .github/workflows/sync.yml from ws2m's dev builds (<X.Y.Z>-dev.<build>).
+# set by .github/workflows/sync.yml from ws2m's dev builds (<X.Y.Z>-dev.<n>).
 image: "ghcr.io/raetha/ws2m-hub"
 
 services:
   - mqtt:want
 
 usb: true
+
+# For remotes (hub_ws_enabled). No host port by default: 8765 is one other apps use too.
+ports:
+  8765/tcp: null
+ports_description:
+  8765/tcp: Remotes (WebSocket)
 
 options:
   mqtt_host: ""
@@ -33,13 +39,14 @@ options:
   hass_topic_root: homeassistant
   hass_discovery: true
   dongle: auto
+  hub_ws_enabled: false
   log_level: DEBUG
 
 schema:
   mqtt_host: str
-  mqtt_port: int
+  mqtt_port: port
   mqtt_username: str
-  mqtt_password: str
+  mqtt_password: password
   mqtt_client_id: str
   mqtt_clean_session: bool
   mqtt_keepalive: int
@@ -47,4 +54,5 @@ schema:
   hass_topic_root: str
   hass_discovery: bool
   dongle: str
+  hub_ws_enabled: bool
   log_level: "list(DEBUG|INFO|WARNING|ERROR)"

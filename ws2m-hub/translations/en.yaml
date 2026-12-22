@@ -36,6 +36,15 @@ configuration:
     description: >-
       Device path of the Wyze Sense Bridge plugged into this host (e.g.
       /dev/hidraw0), or "auto" to use every connected one.
+  hub_ws_enabled:
+    name: Accept Remotes
+    description: >-
+      Let ws2m-remote, running on another machine with a bridge plugged in,
+      connect to this hub. Also set a port under Network.
   log_level:
     name: Log Level
     description: Logging verbosity (DEBUG, INFO, WARNING, or ERROR).
+network:
+  8765/tcp: >-
+    Remotes (WebSocket). Only needed with Accept Remotes turned on; 8765 is the
+    usual choice.
