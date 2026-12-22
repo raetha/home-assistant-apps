@@ -13,7 +13,7 @@ init: false
 boot: manual
 
 # Supervisor pulls <image>:<version>; the version is the test build's image tag,
-# set by .github/workflows/sync.yml from ws2m's dev builds (<X.Y.Z>-dev.<build>).
+# set by .github/workflows/sync.yml from ws2m's dev builds (<X.Y.Z>-dev.<n>).
 image: "ghcr.io/raetha/ws2m-hub"
 
 services:
@@ -37,9 +37,9 @@ options:
 
 schema:
   mqtt_host: str
-  mqtt_port: int
+  mqtt_port: port
   mqtt_username: str
-  mqtt_password: str
+  mqtt_password: password
   mqtt_client_id: str
   mqtt_clean_session: bool
   mqtt_keepalive: int

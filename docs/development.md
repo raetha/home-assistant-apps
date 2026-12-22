@@ -21,7 +21,7 @@ Supervisor reads `main`, so `main` is what users get: merging into it publishes.
 | --- | --- | --- |
 | `main` | Squash-merged pull requests only: from `dev`, and the sync workflow's version updates. | Users' Supervisor sees the change on its next store refresh. Lint. |
 | `dev` | Adopted changes to apps, docs and workflows, and Dependabot's merges. | Lint. |
-| `try/<topic>` | Experiments that may be dropped. Branched from `dev`. | Nothing by itself; open a (draft) pull request into `dev` to run lint. |
+| `try/<topic>` | Experiments that may be dropped. Branched from `dev`. | Nothing by itself; open a pull request into `dev` to run lint. |
 
 Day to day:
 
@@ -34,14 +34,14 @@ Day to day:
 `.github/workflows/sync.yml` runs when raetha/wyzesense2mqtt dispatches after publishing images:
 
 - `ws2m-release` with `X.Y.Z` sets `ws2m-hub/config.yaml`'s version.
-- `ws2m-dev` with `X.Y.Z-dev.<build>` sets `ws2m-hub-devel/config.yaml`'s version.
+- `ws2m-dev` with `X.Y.Z-dev.<n>` sets `ws2m-hub-devel/config.yaml`'s version.
 
-It opens a pull request into `main` with the change and squash-merges it, then resets `dev` to `main` if `dev` had nothing else, or commits the same change onto `dev`. Repository dispatches run `main`'s copy of the workflow, so changes to it take effect once they're on `main`. **Actions → Sync app versions → Run workflow** sets any app's version by hand (to an existing image tag).
+It opens a pull request into `main` with the change and squash-merges it, deletes that app's `sync/…` branches, then resets `dev` to `main` if `dev` had nothing else, or commits the same change onto `dev`. Repository dispatches run `main`'s copy of the workflow, so changes to it take effect once they're on `main`. **Actions → Sync app versions → Run workflow** sets any app's version by hand (to an existing image tag).
 
 Repository settings (owner, one time):
 
 - **Settings → Rules → Rulesets**: one for `main`, the default branch (no deletion, no force pushes, a pull request before merging, squash only). **Require code scanning results:** CodeQL. **No required status checks:** `sync.yml` opens its pull requests with the workflow token, and GitHub doesn't run workflows for those, so a required check (even `CI passed`) would never report and every app update would stay blocked. The `Lint` workflow still runs on every push, `main` included, and on the owner's pull requests (its `CI passed` job sums it up).
-- **Settings → General → Pull Requests**: allow only squash merging, and **Automatically delete head branches** (the sync workflow's `sync/…` branches go too).
+- **Settings → General → Pull Requests**: allow only squash merging, and **Automatically delete head branches** (which doesn't cover the sync workflow's `sync/…` branches: it deletes those itself).
 - **Settings → Branches → classic branch protection rule for `dev`**: nothing required, deletions not allowed, **force pushes allowed** (the sync workflow resets `dev` to `main`).
 - **Settings → Actions → General → Workflow permissions**: **Allow GitHub Actions to create and approve pull requests**, so the sync workflow can open its pull requests.
 - raetha/wyzesense2mqtt holds the `HA_APPS_PAT` secret that lets it dispatch here.

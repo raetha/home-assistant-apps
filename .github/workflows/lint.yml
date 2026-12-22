@@ -61,4 +61,4 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
           echo "$RESULTS"
-          if echo "$RESULTS" | grep -qE '"(failure|cancelled)"'; then exit 1; fi
+          case "$RESULTS" in *'"failure"'* | *'"cancelled"'*) exit 1 ;; esac

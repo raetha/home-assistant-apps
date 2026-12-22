@@ -39,9 +39,9 @@ options:
 
 schema:
   mqtt_host: str
-  mqtt_port: int
+  mqtt_port: port
   mqtt_username: str
-  mqtt_password: str
+  mqtt_password: password
   mqtt_client_id: str
   mqtt_clean_session: bool
   mqtt_keepalive: int

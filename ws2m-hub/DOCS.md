@@ -1,19 +1,13 @@
 # WS2M Hub
 
-Local Wyze Sense hub that publishes sensor events to MQTT with full
-Home Assistant MQTT discovery support. No Wyze account or cloud access required.
+Local Wyze Sense hub that publishes sensor events to MQTT with full Home Assistant MQTT discovery support. No Wyze account or cloud access required.
 
-For full documentation — usage, pairing, compatible hardware, remote dongles,
-and CLI tools — see the
-[WS2M Hub documentation](https://github.com/raetha/wyzesense2mqtt#readme).
+For full documentation — usage, pairing, compatible hardware, remote dongles, and CLI tools — see the [WS2M Hub documentation](https://github.com/raetha/wyzesense2mqtt#readme).
 
 ## Prerequisites
 
-- A **Wyze Sense Bridge (WHSB1)**, the small USB stick on the right below, plugged
-  into a USB port on the HA host. The larger **Wyze Sense Hub** on the left does
-  not work: it connects to Wyze's cloud over the network, not over USB.
-- Either the **Mosquitto broker app** (recommended — MQTT config is automatic),
-  or an external MQTT broker with connection details on hand.
+- A **Wyze Sense Bridge (WHSB1)**, the small USB stick on the right below, plugged into a USB port on the HA host. The larger **Wyze Sense Hub** on the left does not work: it connects to Wyze's cloud over the network, not over USB.
+- Either the **Mosquitto broker app** (recommended — MQTT config is automatic), or an external MQTT broker with connection details on hand.
 - Home Assistant's **MQTT** integration, set up with that broker.
 
 ![A Wyze Sense Hub, a square box with two antennas, labelled "Not this one", next to a small USB stick labelled "WHSB1"](https://raw.githubusercontent.com/raetha/wyzesense2mqtt/main/docs/images/wyze-bridge-and-hub.jpg)
@@ -21,18 +15,12 @@ and CLI tools — see the
 ## Getting started
 
 1. Plug the WHSB1 into the Home Assistant machine.
-2. With the Mosquitto broker app running, leave this app's MQTT options blank and
-   start it.
-3. Open the **Log** tab. A working start ends with `WyzeSense2MQTT ready`, after a
-   `Connected to MQTT broker` line and a `Dongle ready` line for each bridge.
-4. Go to **Settings → Devices & services → MQTT**. You'll find a **WyzeSense2MQTT**
-   device, a **WyzeSense Dongle** device for each bridge, and one device per sensor
-   already paired.
-5. To pair a sensor, press **Scan for sensor** on the WyzeSense Dongle device, then
-   hold the sensor's reset switch with the pin tool until its red light blinks.
+2. With the Mosquitto broker app running, leave this app's MQTT options blank and start it.
+3. Open the **Log** tab. A working start ends with `WyzeSense2MQTT ready`, after a `Connected to MQTT broker` line and a `Dongle ready` line for each bridge.
+4. Go to **Settings → Devices & services → MQTT**. You'll find a **WyzeSense2MQTT** device, a **WyzeSense Dongle** device for each bridge, and one device per sensor already paired.
+5. To pair a sensor, press **Scan for sensor** on the WyzeSense Dongle device, then hold the sensor's reset switch with the pin tool until its red light blinks.
 
-This app has no page of its own to open: everything shows up in the MQTT
-integration and in the log.
+This app has no page of its own to open: everything shows up in the MQTT integration and in the log.
 
 ## If something doesn't work
 
@@ -45,16 +33,15 @@ Look at the last lines of the **Log** tab:
 | `MQTT connection failed: …` | The broker refused the login: check `mqtt_username` and `mqtt_password`. |
 | `no WyzeSense dongles found` | Home Assistant doesn't see the bridge: try another USB port, then restart the app. |
 
+Turn on **Watchdog** on the app's **Info** tab to have Home Assistant restart the app if it stops, hangs or loses its bridge.
+
 ## Configuration
 
 ### MQTT
 
-If you use the **Mosquitto broker app**, leave all MQTT fields blank. The app
-discovers the broker automatically via the Supervisor API — no host, port, or
-credentials needed.
+If you use the **Mosquitto broker app**, leave all MQTT fields blank. The app discovers the broker automatically via the Supervisor API — no host, port, or credentials needed.
 
-To use an **external broker**, set `mqtt_host` plus any required credentials.
-Enter only its address: `192.168.1.10`, not `mqtt://192.168.1.10`.
+To use an **external broker**, set `mqtt_host` plus any required credentials. Enter only its address: `192.168.1.10`, not `mqtt://192.168.1.10`.
 
 | Option | Default | Description |
 |---|---|---|
@@ -80,9 +67,7 @@ Enter only its address: `192.168.1.10`, not `mqtt://192.168.1.10`.
 |---|---|---|
 | `dongle` | `auto` | Device path of the dongle (e.g. `/dev/hidraw0`), or `auto` to use every connected dongle. Called `usb_dongle` before November 2026; a path set there needs setting again. |
 
-`auto` (the default) scans for all connected WyzeSense bridge dongles at
-startup. Set an explicit path (e.g. `/dev/hidraw0`) only if you need to
-restrict which dongle is used.
+`auto` (the default) scans for all connected WyzeSense bridge dongles at startup. Set an explicit path (e.g. `/dev/hidraw0`) only if you need to restrict which dongle is used.
 
 ### Other
 
@@ -92,5 +77,4 @@ restrict which dongle is used.
 
 ## Persistent Data
 
-Sensor names, settings and state are kept in the app's own data folder, which is
-included when you back up the app.
+Sensor names, settings and state are kept in the app's own data folder, which is included when you back up the app.
