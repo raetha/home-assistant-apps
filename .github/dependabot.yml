@@ -1,4 +1,5 @@
-# Keeps the CI actions up to date (weekly pull requests into dev).
+# Keeps the CI actions up to date (weekly pull requests into dev). Minor and patch updates
+# arrive together in one; a new major version gets its own.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,3 +7,7 @@ updates:
     target-branch: dev
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
