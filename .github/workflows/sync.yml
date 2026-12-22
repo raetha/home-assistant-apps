@@ -1,6 +1,6 @@
 name: Sync app versions
-# raetha/wyzesense2mqtt sends `ws2m-release` (a release, version X.Y.Z) and `ws2m-dev`
-# (a test build, X.Y.Z-dev.<n>) after publishing the images; this sets the version
+# raetha/wyzesense2mqtt sends `ws2m-release` (a release, version X.Y.Z, or a monthly rebuild
+# of it, X.Y.Z.<n>) and `ws2m-dev` (a test build, X.Y.Z-dev.<n>) after publishing the images; this sets the version
 # of WS2M Hub or WS2M Hub (devel), which Supervisor pulls as the image tag.
 # `main` takes pull requests only, so the change goes in as a pull request merged here;
 # `dev` gets the same change (reset to main when it has nothing else). Repository
@@ -57,7 +57,7 @@ jobs:
           fi
           # an image tag only: it goes into config.yaml and a sed expression
           # (checked whole, not line by line)
-          if ! [[ "$version" =~ ^(v?[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?|dev)$ ]]; then
+          if ! [[ "$version" =~ ^(v?[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+|-dev\.[0-9]+)?|dev)$ ]]; then
             echo "::error::not a ws2m image tag: '$version'"; exit 1
           fi
           [ -f "$app/config.yaml" ] || { echo "::error::no app $app"; exit 1; }

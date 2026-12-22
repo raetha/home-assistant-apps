@@ -17,7 +17,7 @@ Raetha's Home Assistant app repository. Its apps run images built elsewhere: **W
 
 ## Hard-won facts
 
-- Supervisor pulls `<image>:<version>` from `config.yaml`: the version must be an existing image tag (ws2m releases `X.Y.Z`; test builds `X.Y.Z-dev.<n>`; 4.0.1 only exists as `v4.0.1`). `image:` may hold `{arch}` only; any other placeholder breaks the app.
+- Supervisor pulls `<image>:<version>` from `config.yaml`: the version must be an existing image tag (ws2m releases `X.Y.Z`, their monthly rebuilds `X.Y.Z.<n>`; test builds `X.Y.Z-dev.<n>`; 4.0.1 only exists as `v4.0.1`). `image:` may hold `{arch}` only; any other placeholder breaks the app.
 - Supervisor offers an update whenever the version string changes (it doesn't compare them).
 - An option removed from `schema` is dropped from users' saved options (logged), and a new option takes its `options` default: renaming an option resets it for everyone.
 - Option names are ws2m's config keys: `hub/service.sh` exports each as `WS2M_<NAME>`; an option it doesn't read is ignored, one the app doesn't send overrides the default with an empty value.

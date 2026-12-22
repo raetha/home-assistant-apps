@@ -33,7 +33,7 @@ Day to day:
 
 `.github/workflows/sync.yml` runs when raetha/wyzesense2mqtt dispatches after publishing images:
 
-- `ws2m-release` with `X.Y.Z` sets `ws2m-hub/config.yaml`'s version.
+- `ws2m-release` with `X.Y.Z`, or `X.Y.Z.<n>` for a monthly rebuild of that release with current system packages, sets `ws2m-hub/config.yaml`'s version.
 - `ws2m-dev` with `X.Y.Z-dev.<n>` sets `ws2m-hub-devel/config.yaml`'s version.
 
 It opens a pull request into `main` with the change and squash-merges it, deletes that app's `sync/…` branches, then resets `dev` to `main` if `dev` had nothing else, or commits the same change onto `dev`. Repository dispatches run `main`'s copy of the workflow, so changes to it take effect once they're on `main`. **Actions → Sync app versions → Run workflow** sets any app's version by hand (to an existing image tag).
