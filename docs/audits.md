@@ -28,7 +28,7 @@ With the full review of raetha/wyzesense2mqtt after 4.0.3 (its `docs/audits.md` 
 9. **Documentation:** the option tables, log messages and links checked; the devel app's link to the stable documentation didn't work inside Home Assistant.
 10. **Leftovers:** merged `sync/…` branches stayed behind, since GitHub doesn't delete them when the workflow token merges; the sync workflow deletes them.
 11. **Design:** fine as it is.
-12. **As users run it:** options turned off and numeric passwords arrive intact (tested on the image in ws2m's CI). **Open:** remotes can't reach a hub that runs as the app, because it publishes no port. Needs the owner's decision.
+12. **As users run it:** options turned off and numeric passwords arrive intact (tested on the image in ws2m's CI). Remotes couldn't reach a hub that runs as the app, because it published no port: the owner chose to add the `hub_ws_enabled` option and an optional port, for ws2m 4.1.0.
 13. **`repo-workflow`:** settings and rulesets are as described in `docs/development.md`; the guide no longer suggests draft pull requests.
 
 ## 2026-11-02: move to the shared repository workflow
