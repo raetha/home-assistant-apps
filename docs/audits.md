@@ -13,6 +13,24 @@ Reviews of the apps and CI. Repeat whenever the owner asks for a full review; re
 7. **Leftovers:** stale docs, options nobody reads.
 8. **Record it** below.
 
+## 2026-12-22: full review
+
+With the full review of raetha/wyzesense2mqtt after 4.0.3 (its `docs/audits.md` has the hub's side).
+
+1. **Pull requests and dependencies:** none open. All three actions are at their latest release or commit; pins checked against their tags.
+2. **Security:** alerts are the owner's to read. `sync.yml` checked a dispatched version line by line, so a value with a second line would have passed; it's now checked whole. `mqtt_password` is a `password` option, so Home Assistant hides it. Permissions are the minimum: `usb`, and `mqtt:want`.
+3. **Correctness:** the versions are image tags that exist, and every option in both apps is one `hub/service.sh` reads. The two "failed" Lint runs on 2026-12-22 have no jobs: GitHub doesn't run workflows for pull requests the workflow token opens. Not tried: an install on a real Supervisor.
+4. **Tests and tooling:** the devcontainer's "Install App" list named folders that don't exist. Fixed.
+5. **Performance:** nothing of its own to measure; the images are measured in ws2m.
+6. **Quality bar** (Home Assistant's app linter): passes. `mqtt_port` is a `port`, which refuses impossible values.
+7. **Upstream:** Supervisor's source, for option types and the watchdog: an app with **Watchdog** on is restarted when its container turns unhealthy, now in `DOCS.md`.
+8. **Translations:** English only. Every option has a name and description, the same in both apps.
+9. **Documentation:** the option tables, log messages and links checked; the devel app's link to the stable documentation didn't work inside Home Assistant.
+10. **Leftovers:** merged `sync/…` branches stayed behind, since GitHub doesn't delete them when the workflow token merges; the sync workflow deletes them.
+11. **Design:** fine as it is.
+12. **As users run it:** options turned off and numeric passwords arrive intact (tested on the image in ws2m's CI). **Open:** remotes can't reach a hub that runs as the app, because it publishes no port. Needs the owner's decision.
+13. **`repo-workflow`:** settings and rulesets are as described in `docs/development.md`; the guide no longer suggests draft pull requests.
+
 ## 2026-11-02: move to the shared repository workflow
 
 Not a full review: what was found while moving to `dev`/`main`.

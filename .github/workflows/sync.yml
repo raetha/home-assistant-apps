@@ -1,6 +1,6 @@
 name: Sync app versions
 # raetha/wyzesense2mqtt sends `ws2m-release` (a release, version X.Y.Z) and `ws2m-dev`
-# (a test build, X.Y.Z-dev.<build>) after publishing the images; this sets the version
+# (a test build, X.Y.Z-dev.<n>) after publishing the images; this sets the version
 # of WS2M Hub or WS2M Hub (devel), which Supervisor pulls as the image tag.
 # `main` takes pull requests only, so the change goes in as a pull request merged here;
 # `dev` gets the same change (reset to main when it has nothing else). Repository
@@ -56,7 +56,8 @@ jobs:
             app=ws2m-hub-devel; version="$PAYLOAD_VERSION"
           fi
           # an image tag only: it goes into config.yaml and a sed expression
-          if ! printf '%s' "$version" | grep -Eqx 'v?[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?|dev|devel'; then
+          # (checked whole, not line by line)
+          if ! [[ "$version" =~ ^(v?[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?|dev)$ ]]; then
             echo "::error::not a ws2m image tag: '$version'"; exit 1
           fi
           [ -f "$app/config.yaml" ] || { echo "::error::no app $app"; exit 1; }
@@ -95,6 +96,10 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             if gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$pr/merge" -f merge_method=squash >/dev/null; then
               echo "merged #$pr: $APP $VERSION"
+              # GitHub leaves the branch when the workflow token merges; older ones
+              # of this app are superseded
+              git ls-remote --heads origin "refs/heads/sync/$APP-[0-9v]*" | cut -f2 |
+                xargs -r git push -q --delete origin || echo "::warning::could not delete the merged branches"
               exit 0
             fi
             sleep $((attempt * 5))

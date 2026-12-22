@@ -2,8 +2,7 @@
 
 > ⚠️ **Unstable — for development and testing only.**
 >
-> Installs the test builds from the `dev` branch. May contain incomplete features, breaking
-> changes, or bugs at any time. Do not use in production.
+> Installs the test builds from the `dev` branch. May contain incomplete features, breaking changes, or bugs at any time. Do not use in production.
 
 ![Supports aarch64 Architecture][aarch64-shield]
 ![Supports amd64 Architecture][amd64-shield]
