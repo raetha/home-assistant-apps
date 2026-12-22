@@ -69,6 +69,20 @@ To use an **external broker**, set `mqtt_host` plus any required credentials. En
 
 `auto` (the default) scans for all connected WyzeSense bridge dongles at startup. Set an explicit path (e.g. `/dev/hidraw0`) only if you need to restrict which dongle is used.
 
+### Remotes
+
+| Option | Default | Description |
+|---|---|---|
+| `hub_ws_enabled` | `false` | Accept connections from remotes: other machines with a bridge plugged in, running `ws2m-remote`. |
+
+To add a bridge that is plugged into another machine:
+
+1. Turn on `hub_ws_enabled`. Under **Network** on the same page, enter `8765` as the port (show the disabled ports to see it). Save, and restart the app.
+2. On the other machine, set up [ws2m-remote](https://github.com/raetha/wyzesense2mqtt#remote-bridge) with `WS2M_HUB_URL=ws://<address of Home Assistant>:8765`. Remotes don't find the app by themselves.
+3. Press **Enable remote pairing** on the **WyzeSense2MQTT** device, then start the remote (or restart it) within a minute. This is needed once per remote.
+
+Leave the device's **WebSocket port** at 8765: that's the port inside the app. Its **WebSocket remote listener** switch follows this option again after each restart.
+
 ### Other
 
 | Option | Default | Description |
