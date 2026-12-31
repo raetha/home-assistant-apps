@@ -47,8 +47,8 @@ jobs:
         with:
           path: "./${{ matrix.path }}"
 
-  # The one check the main ruleset requires: passes only when every check job above did, so
-  # jobs can be added or renamed without touching the ruleset.
+  # Sums up the jobs above. The main ruleset doesn't require it: GitHub runs no workflows for
+  # the pull requests that sync.yml opens, so they could never merge.
   ci:
     name: CI passed
     if: always()

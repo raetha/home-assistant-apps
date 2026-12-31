@@ -75,7 +75,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # dev follows main afterwards if it holds nothing main doesn't
           if git rev-parse -q --verify origin/dev >/dev/null && git diff --quiet origin/main origin/dev; then
-            echo "DEV_MATCHES_MAIN=true" >> "$GITHUB_ENV"
+            echo "DEV_TO_RESET=$(git rev-parse origin/dev)" >> "$GITHUB_ENV"
           fi
           branch="sync/$APP-$VERSION"
           git switch -q -c "$branch" origin/main
@@ -115,8 +115,9 @@ jobs:
           set -e
           git fetch -q origin
           git rev-parse -q --verify origin/dev >/dev/null || { echo "no dev branch"; exit 0; }
-          if [ "$DEV_MATCHES_MAIN" = true ]; then
-            git push --force origin origin/main:refs/heads/dev
+          # Unless someone pushed to dev since it was compared
+          if [ "$DEV_TO_RESET" = "$(git rev-parse origin/dev)" ]; then
+            git push --force-with-lease="dev:$DEV_TO_RESET" origin origin/main:refs/heads/dev
             echo "dev reset to main"
             exit 0
           fi

@@ -5,13 +5,31 @@ Reviews of the apps and CI. Repeat whenever the owner asks for a full review; re
 ## Checklist for a full review
 
 1. **Open pull requests**, Dependabot's especially (`gh api "repos/raetha/home-assistant-apps/pulls?state=open"`; sessions have the REST API, not GraphQL). Read each diff, check its CI passed (`gh api repos/raetha/home-assistant-apps/commits/<sha>/check-runs`), check a pinned Action's commit is the tag it claims (`git ls-remote https://github.com/<owner>/<action> refs/tags/<tag>`), and squash-merge good ones into `dev` (`gh api -X PUT repos/raetha/home-assistant-apps/pulls/<n>/merge -f merge_method=squash`), never into `main`.
-2. **Security alerts:** sessions can't read them (403): ask the owner for their titles.
+2. **Security alerts:** `gh api "repos/raetha/home-assistant-apps/dependabot/alerts?state=open"`; code scanning and secret scanning alerts can't be read from a session (403), so ask the owner for their titles.
 3. **The apps install:** each app's `version` is an image tag that exists (`https://ghcr.io/v2/raetha/ws2m-hub/tags/list` with an anonymous pull token), `image:` has no placeholder but `{arch}`, the lint workflow passes, and an install in the devcontainer starts.
 4. **Options match the source project:** every option in `config.yaml` is read by ws2m's `hub/service.sh`, with the same name, and `DOCS.md` and `translations/en.yaml` describe the same set.
 5. **Security of the design:** app permissions (`usb`, `services`, host access) are the minimum the hub needs; nothing secret in the docs.
 6. **Workflows:** top-level `contents: read`, write permissions only on the jobs that need them, actions pinned to commits, no `${{ }}` inside `run:` scripts, dispatched input validated before use.
 7. **Leftovers:** stale docs, options nobody reads.
 8. **Record it** below.
+
+## 2026-12-31: full review
+
+With the full review of raetha/wyzesense2mqtt after 4.1.0 (its `docs/audits.md` has the hub's side).
+
+1. **Pull requests and dependencies:** none open, no open issues. Every pin is the tag it claims and the latest release, except one held: `frenck/action-addon-linter` v3.0.0, a new major version of 2026-12-30, until its first patch release. Run here on both apps, it finds nothing. `home-assistant/actions` has newer commits, none of them to `find-addons`.
+2. **Security:** no Dependabot alerts; CodeQL run here on the workflows finds nothing; code scanning and secret scanning alerts are the owner's to read. Permissions are still the minimum (`usb`, `mqtt:want`).
+3. **Correctness:** both versions are image tags that exist, and every option is one `hub/service.sh` reads. Fixed: "Bring dev along" in `sync.yml` could overwrite something pushed to `dev` while the workflow ran.
+4. **Tests and tooling:** the linter and `actionlint` pass. The comment in `lint.yml` claimed that the ruleset requires `CI passed`; it doesn't, for the reason in `docs/development.md`.
+5. **Performance:** nothing of its own to measure.
+6. **Quality bar** (Home Assistant's app linter): passes, also version 3. Neither app has an icon or logo; proposed to the owner.
+7. **Upstream:** the linter's version 3 reads an app's configuration the way Supervisor does, and asks for no change.
+8. **Translations:** English only, complete, and the same in both apps.
+9. **Documentation:** `CONTRIBUTING.md` added; the rest checked against ws2m's `dev`.
+10. **Leftovers:** twelve merged `sync/…` branches from before the workflow deleted them; the first test build after this review removed them.
+11. **Design:** fine as it is.
+12. **As users run it:** the images are tested in ws2m's CI with a stand-in Supervisor. Not tried: an install on a real Supervisor.
+13. **`repo-workflow`:** `CONTRIBUTING.md` was missing; `CLAUDE.md` lacked the rules on draft pull requests and on checking CI after a push. Rulesets, merge settings and `dev`'s protection are as described.
 
 ## 2026-12-22: full review
 
