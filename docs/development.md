@@ -7,8 +7,9 @@ How this app repository is maintained. Users start at the [README](../README.md)
 | Path | What it is |
 | --- | --- |
 | `repository.yaml` | The repository's name and maintainer, as Home Assistant shows them. |
-| `ws2m-hub/` | WS2M Hub: `config.yaml` (options, schema, image and version), `DOCS.md` (the app's Documentation tab), `README.md`, `CHANGELOG.md` (points to the ws2m releases), `translations/en.yaml`. |
+| `ws2m-hub/` | WS2M Hub: `config.yaml` (options, schema, image and version), `DOCS.md` (the app's Documentation tab), `README.md`, `CHANGELOG.md` (points to the ws2m releases), `translations/en.yaml`, `icon.png`. |
 | `ws2m-hub-devel/` | WS2M Hub (devel), the same for ws2m's test builds; its `CHANGELOG.md` points to ws2m's Unreleased section. |
+| `docs/icons/` | The SVG sources of the apps' icons. After changing one, export it over that app's `icon.png` at 128×128 with a transparent background. |
 | `.devcontainer.json`, `.vscode/` | Home Assistant's app devcontainer, with tasks to start Supervisor and install a local app. |
 
 The apps don't build images: both run `ghcr.io/raetha/ws2m-hub`, built by raetha/wyzesense2mqtt. Supervisor pulls `<image>:<version>`, so an app's `version` is an image tag.
